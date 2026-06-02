@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nowhere Left to Go</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <!--Older plotly library was used to render choropleth in Mapbox - see map_chart.js-->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="white-section">
+
+    <!-- TRANSITION: building photo into the title -->
+    <div class="transition-building">
+      <img src="images/building.png" alt="">
+    </div>
+
+    <!-- HERO -->
+    <header>
+      <h1>Nowhere Left to Go</h1>
+      <p>When a city prices people out, they move outward in search of something cheaper. </p>
+      <p>Sydney has relied on that
+        movement for decades. For some people, that option always exists. For others, it eventually runs out. This is
+        what happens when that outward movement begins to run out of space.</p>
+    </header>
+
+    <div class="collage-row">
+      <img src="images/collage_1.png" alt="">
+    </div>
+
+    <!-- SECTION 1: DISPLACEMENT CHAIN -->
+    <section class="displacement-chain-section">
+      <h2 class="sr-only">Sydney's displacement chain</h2>
+
+      <div class="chain-intro">
+        <p>Sydney has always had a way of absorbing housing pressure.
+          Not by fixing affordability, but by redistributing it. When a neighbourhood becomes expensive, people leave.
+          They move to the next suburb, then the next, then further again. The city does not reduce pressure. It moves
+          it. And for a long time, that movement worked. Somewhere always remained cheaper.</p>
+      </div>
+
+      <div class="chain-scatter">
+
+        <!-- SVG connector path snaking between the houses -->
+        <svg class="chain-path" viewBox="0 0 800 1100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 220 160 C 300 250, 500 200, 560 340 C 620 480, 300 520, 260 660 C 220 800, 550 820, 580 960"
+            fill="none" stroke="#c8b89a" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.7" />
+          <circle cx="220" cy="160" r="5" fill="#e07b39" />
+          <circle cx="560" cy="340" r="5" fill="#e07b39" />
+          <circle cx="260" cy="660" r="5" fill="#e07b39" />
+          <circle cx="580" cy="960" r="5" fill="#4a7fb5" />
+        </svg>
+
+        <!-- NEWTOWN — top left -->
+        <div class="suburb-item item-newtown reveal">
+          <img src="images/house_newtown.png" alt="Newtown terrace house" class="house-img">
+          <div class="suburb-text">
+            <h3 class="suburb-name">Newtown</h3>
+            <p class="suburb-district">Inner West — 3km from CBD</p>
+            <p class="suburb-caption">Here is one such chain. Newtown was working-class for most of its history. Then
+              artists
+              arrived. Then professionals followed. Then those professionals were priced out again.
+              House prices rose 30% in five years. Each wave pushed the previous one outward.</p>
+            <p class="suburb-source">Bounds & Morris, 2006; Domain, 2021</p>
+          </div>
+        </div>
+
+        <!-- MARRICKVILLE — centre right -->
+        <div class="suburb-item item-marrickville reveal">
+          <div class="suburb-text text-right">
+            <h3 class="suburb-name">Marrickville</h3>
+            <p class="suburb-district">Inner West — 7km from CBD</p>
+            <p class="suburb-caption">For a period, Marrickville absorbed that spillover.
+              Then it became desirable. Then expensive. Rents rose sharply, vacancy dropped to 1.43%.
+              The next wave moved further out. </p>
+            <p class="suburb-source">Urban Displacement Project Sydney, 2020; IPCN, 2025</p>
+          </div>
+          <img src="images/house_marrickville.png" alt="Marrickville houses" class="house-img">
+        </div>
+
+        <!-- BANKSTOWN — lower left -->
+        <div class="suburb-item item-bankstown reveal">
+          <img src="images/house_bankstown.png" alt="Bankstown house" class="house-img">
+          <div class="suburb-text">
+            <h3 class="suburb-name">Bankstown</h3>
+            <p class="suburb-district">Canterbury-Bankstown — 16km from CBD</p>
+            <p class="suburb-caption">Bankstown became the next buffer.
+              Researchers describe this as spillover pressure: when one suburb prices people out, they move into the
+              next most affordable area. Bankstown absorbed that pressure. Then it began to feel it itself.</p>
+            <p class="suburb-source">Pettit et al., 2023</p>
+          </div>
+        </div>
+
+        <!-- FURTHER WEST — bottom right -->
+        <div class="suburb-item item-west reveal">
+          <div class="suburb-text text-right">
+            <h3 class="suburb-name">Further west.</h3>
+            <p class="suburb-district">Outer suburbs — 30km+ from CBD</p>
+            <p class="suburb-caption">Each cycle depends on one condition: that somewhere remains cheaper than where you
+              were pushed from. Sydney is approaching the point where that condition no longer holds.</p>
+            <p class="suburb-source">Cox & Pavletich, 2020; Urban Displacement Project Sydney, 2020</p>
+          </div>
+          <img src="images/house_west.png" alt="Outer western Sydney house" class="house-img">
+        </div>
+
+      </div>
+
+      <div class="chain-end reveal">
+        <p>Most people in this chain found somewhere else.
+          A cheaper suburb. A longer commute. A smaller place.
+          The city absorbed them.
+          But absorption only works while there is space left to absorb into.</p>
+      </div>
+
+    </section>
+
+    <!-- SECTION 1.5: THE TRANSITION -->
+    <section>
+      <p>The chain only works while each step outward remains cheaper than the last.
+        For decades, distance from the city centre provided that difference.
+        This is what that difference looks like over time. </p>
+
+      <div id="chart-heatmap"></div>
+      <p class="source"> Each cell shows how much cheaper that distance band was compared with 0–10km from the CBD in
+        the same year. </p>
+      <p>What once separated inner and outer Sydney economically has gradually narrowed.
+        Distance still separates suburbs geographically.
+        It no longer separates them financially in the same way.</p>
+
+
+
+
+    </section>
+
+    <!-- SECTION 2: THE QUESTION -->
+    <section class="question-section">
+      <p>
+        For decades, Sydney's housing system absorbed pressure by moving it outward.
+      </p>
+
+      <p class="question-section">
+        But if each step outward becomes less affordable than the one before it,
+        that pressure becomes harder to relocate.
+      </p>
+
+      <p class="question-sub">
+        What happens when the city can no longer push pressure somewhere else?
+      </p>
+    </section>
+
+    <!-- ACT 1: THE CRISIS BUILDS — 2006 to 2016 only -->
+
+    <!-- CHART 1a: SLOPE CHART (2006-2016) -->
+    <section>
+      <p>
+        The answer appears in the data.
+        As the affordability advantage of distance weakened, housing pressure became harder to relocate.
+        Between 2006 and 2016, homelessness increased across almost every region of Sydney.
+        The city was becoming less able to absorb the pressure it had previously pushed outward.
+      </p>
+      <h2>A decade of rising pressure across the whole city</h2>
+      <div class="chart-container">
+        <div id="chart-slope-v1"></div>
+      </div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2006, 2011, 2016 (Table 5.3/5.4). Note: 2006
+        figures
+        use Statistical Local Area boundaries mapped approximately to SA4 regions.</p>
+    </section>
+
+    <!-- CHART 2a: TABLE (2006-2016) -->
+    <section>
+      <p>The increase was not confined to a single hotspot.
+        Parramatta more than doubled.
+        Inner South West rose 65%.
+        City and Inner South rose 38%.
+        Pressure was appearing across the same metropolitan system that had previously redistributed it. </p>
+      <h2>By 2016, homelessness had surged across every part of Sydney</h2>
+      <div class="table-container">
+        <div id="chart-table-v1"></div>
+      </div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2006, 2011, 2016 (Table 5.3/5.4).</p>
+    </section>
+
+    <!-- ACT 2: THE REVEAL — 2021 data appears for the first time -->
+
+    <!-- CHART 3: CHOROPLETH MAP -->
+    <section>
+      <h2>Then something interrupted the pattern.</h2>
+      <div id="chart-map"></div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2011, 2016, 2021. Grey regions indicate
+        insufficient
+        data. 2021 figures reflect impact of COVID-19 Together Home program - see ABS methodology notes.</p>
+      <p>Drag the slider from 2011–2016 to 2016–2021.
+        The map turns blue.
+        After a decade of rising pressure across almost every region, homelessness fell across most of Sydney at the
+        same time.</p>
+        <p>The 2021 Census coincided with the Together Home program and broader COVID-era emergency housing responses.
+        The numbers moved because people were housed.
+        Pressure that would otherwise have continued moving through the system was intercepted before it became
+        homelessness.
+      </p>
+    </section>
+
+    <!-- ACT 3: THE FULL PICTURE AND THE COMPLICATION -->
+
+    <!-- CHART 1b: FULL SLOPE CHART (2006-2021) -->
+    <section>
+      <h2>The full story: displacement, pressure, and intervention</h2>
+      <p>Here is the complete picture.
+        The same regions.
+        The same decade of rising pressure.
+        And then the fall.
+        Every line that had been climbing for ten years turned downward during the same five-year period.</p>
+      <div class="chart-container">
+        <div id="chart-slope"></div>
+      </div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2006, 2011, 2016, 2021 (Table 5.3/5.4). Note: 2006
+        figures use Statistical Local Area boundaries mapped approximately to SA4 regions. Note: 2021 figures may be
+        affected by COVID-19 Together Home program.</p>
+    </section>
+
+    <!-- CHART 2b: FULL TABLE (2006-2021) -->
+    <section>
+      <p>The numbers confirm what the map showed.
+        After years of acceleration, many of the regions that had risen most sharply came back down between 2016 and
+        2021.
+        The scale of the decline mirrors the scale of the intervention.</p>
+      <h2>When the government acted, the numbers moved</h2>
+      <div class="table-container">
+        <div id="chart-table"></div>
+      </div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2011, 2016, 2021 (Table 5.3/5.4).</p>
+    </section>
+
+    <!-- CHART 4: SCATTER — the complication -->
+    <section>
+      <h2>The pressure never actually disappeared</h2>
+      <p>Although the intervention reduced homelessness.
+        It did not restore the affordability advantage that had allowed Sydney to absorb pressure through outward
+        movement.
+        Rents continued rising across the city.
+        The displacement chain remained under strain.
+        Between 2016 and 2021, homelessness fell across much of Sydney...
+        At the same time, rents continued rising across the city.
+        The pressure that produced the earlier crisis remained.
+        It simply became less visible.</p>
+      <div id="chart-scatter"></div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2016, 2021; ABS Census G02 NSW SA2 2016, 2021. Rent
+        figures are median-of-medians across SA2s within each SA4 region.</p>
+      <p>This is the central tension.
+        Homelessness can fall while housing pressure continues to rise.
+        The intervention reduced visible crisis outcomes.
+        But it did not remove the underlying affordability pressures that produced displacement in the first place.
+      </p>
+    </section>
+
+    <!-- TORN EDGE -->
+    <div class="torn-top">
+      <img src="images/torn_paper_edge.png" alt="">
+    </div>
+
+  </div><!-- end white-section -->
+
+  <!-- DARK SECTION: conclusion and call to action -->
+  <div class="dark-section">
+
+    <div class="dark-content">
+
+      <section class="dark-text">
+        <p>The Together Home program and emergency housing responses produced the most significant reduction in
+          homelessness Sydney has recorded in decades.
+          Across the city, the numbers moved because people were housed.
+          But this sits inside a longer pattern.
+        </p>
+      </section>
+
+      <section class="dark-text">
+        <p>Housing pressure in Sydney has repeatedly been absorbed through displacement, pushing people outward in
+          search
+          of somewhere cheaper.
+          Each cycle depends on the same condition:
+          that somewhere still exists.
+          The data suggests that condition is weakening. </p>
+
+        <p>The affordability gradient that once allowed pressure to spread across space has compressed.
+          The outer suburbs that once absorbed displacement are increasingly subject to the same pressures themselves.
+          The question is no longer whether intervention can change outcomes.
+          It already has.</p>
+
+        <p>The question is what happens when intervention stops, and there is no longer a "next suburb" for people to
+          move into.
+          Because the system was never resolving pressure.
+          It was relocating it.
+          And relocation has limits.</p>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- SOURCES -->
+  <footer>
+    <div class="footer-inner">
+      <p>Sources</p>
+      <ul>
+        <li>ABS Estimating Homelessness: Census 2006, 2011, 2016, 2021</li>
+        <li>ABS Census General Community Profile G02, NSW SA2, 2016 &amp; 2021</li>
+        <li>ABS Estimating Homelessness Census Methodology, 2021 - COVID-19 and the Census</li>
+        <li>Thackway et al. (2023), UNSW City Futures Research Centre</li>
+        <li>Urban Displacement Project Sydney (2020) - Australian housing policy tailored towards profit over
+          affordability</li>
+        <li>Pawson et al. (2022), Spatial Dynamics of Homelessness in Australia - social housing decline as "simple
+          neglect"</li>
+        <li>Homelessness NSW (2024) - Together Home funding exhausted, no commitment to replacement beyond 2024-25</li>
+        <li>AHURI (2023-2024) - Together Home Program Evaluation</li>
+        <li>Bounds & Morris (2006), Second wave gentrification in inner-city Sydney</li>
+        <li>Pettit et al. (2023), Building a predictive machine learning model of gentrification in Sydney</li>
+        <li>Cox & Pavletich (2020), Demographia International Housing Affordability Survey</li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- CHART SCRIPTS -->
+  <script src="affordability_heatmap.js"></script>
+  <script src="slope_chart_v1.js"></script>
+  <script src="table_chart_v1.js"></script>
+  <script src="map_chart.js"></script>
+  <script src="slope_chart_v2.js"></script>
+  <script src="table_chart.js"></script>
+  <script src="scatter_chart.js"></script>
+
+
+  <!-- SCROLL REVEAL -->
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+
+</html>

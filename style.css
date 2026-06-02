@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* General styling */
+body {
+  font-family: 'Lora', serif;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #333333;
+  background-color: #000000;
+  margin: 0;
+  padding: 0;
+}
+
+/* Content width */
+header, section {
+  width: 85%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5em 0;
+}
+
+/* Hero section */
+header {
+  padding-top: 5em;
+  padding-bottom: 5em;
+  text-align: center;
+}
+
+/* Hero subheading */
+header p {
+  font-size: 1.8em;
+  color: #555555;
+  font-style: italic;
+  max-width: 800px;
+  line-height: 1.7;
+}
+
+/* Typography */
+h1 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 4.5em;
+  font-weight: 400;
+  color: #1a1a1a;
+  text-align: center;
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+  margin-bottom: 0.5em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.5em;
+  font-weight: 400;
+  color: #1a1a1a;
+  text-align: center;
+  margin-top: 2em;
+  margin-bottom: 1em;
+  font-style: normal;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+p {
+  font-size: 1.3em;
+  color: #333333;
+  max-width: 800px;
+  margin: 0 auto 1.6em auto;
+  line-height: 1.85;
+}
+
+/* Pivotal question */
+.question-section {
+  padding: 2em 0;
+  text-align: center;
+  border-top: none;
+}
+
+.question-section p {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 2.8em;
+  color: #1a1a1a;
+  text-align: center;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 0;
+  max-width: 1000px; 
+}
+
+.question-section p:first-child {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 2.8em;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.6em;
+}
+
+.question-sub {
+  font-family: 'Lora', serif;
+  font-size: 1.6em;
+  color: #555555;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.source {
+  font-family: 'Lora', serif;
+  font-size: 0.72em;
+  color: #999999;
+  margin-top: 1.2em;
+  max-width: 100%;
+  font-style: italic;
+}
+
+/* Section dividers */
+section {
+  border-top: 1px solid #e8e8e8;
+}
+
+section:first-of-type {
+  border-top: none;
+}
+
+.dark-section section {
+  border-top: 1px solid #2a2a2a;
+}
+
+/* Charts */
+#chart-slope { width: 100%; }
+.chart-container { width: 100%; margin: 0 auto; }
+.table-container { max-width: 780px; margin: 0 auto; }
+
+/* White section */
+.white-section {
+  background-color: #f8f8f8;
+  background-image: url('images/paper_texture.jpg');
+  background-repeat: repeat;
+  background-size: 600px auto;
+}
+
+/* Building transition */
+.transition-building {
+  width: 100%;
+  line-height: 0;
+}
+
+.transition-building img {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Torn edge */
+.torn-top {
+  width: 100%;
+  line-height: 0;
+}
+
+.torn-top img {
+  width: 100%;
+  display: block;
+}
+
+.torn-bottom { display: none; }
+
+/* Dark section */
+.dark-section {
+  width: 100%;
+  background-color: #000000;
+}
+
+.dark-content {
+  width: 85%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5em 0;
+}
+
+.dark-text p {
+  font-family: 'Lora', serif;
+  color: #e8e8e8;
+  font-size: 1.15em;
+  line-height: 1.85;
+  text-align: center;
+  max-width: 1000px; 
+}
+
+.dark-text:first-of-type p {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 2.2em;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  max-width: 1000px; 
+}
+
+.collage-row {
+  display: flex;
+  gap: 1em;
+  margin: 2em 0;
+  justify-content: center;
+}
+
+.collage-row img {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  display: block;
+}
+
+/* Footer */
+footer {
+  background-color: #000000;
+  border-top: 1px solid #2a2a2a;
+  padding: 3em 0 5em 0;
+}
+
+.footer-inner {
+  width: 85%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+footer p {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 0.7em;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 1.2em;
+  max-width: 100%;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer li {
+  font-family: 'Lora', serif;
+  font-size: 0.85em;
+  color: #777777;
+  padding: 0.5em 0;
+  border-bottom: 1px solid #1a1a1a;
+  font-style: italic;
+}
+
+/* Force white text in dark section */
+.dark-section p,
+.dark-section section p,
+.dark-text p {
+  font-size: 1.7em;
+  color: #e8e8e8;
+  background-color: transparent;
+}
+
+.dark-text:first-of-type p {
+  color: #ffffff;
+}
+
+/* ── DISPLACEMENT CHAIN ───────────────────────────────────────── */
+
+.displacement-chain-section {
+  width: 85%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5em 0;
+  border-top: none;
+}
+
+.chain-intro {
+  max-width: 700px;
+  margin: 0 auto 4em auto;
+  text-align: center;
+}
+
+.chain-intro p {
+  font-family: 'Lora', serif;
+  font-size: 1.2em;
+  color: #444444;
+  line-height: 1.85;
+  font-style: italic;
+  max-width: 100%;
+}
+
+/* Scatter canvas — fixed height, absolute children */
+.chain-scatter {
+  position: relative;
+  width: 100%;
+  height: 1100px;
+}
+
+/* SVG path behind everything */
+.chain-path {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Each suburb item — absolutely placed */
+.suburb-item {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  gap: 1.5em;
+  align-items: flex-start;
+  max-width: 480px;
+  background: #f8f8f8;
+  padding: 10px;
+}
+
+/* Individual placements and rotations */
+.item-newtown {
+  top: 0px;
+  left: 0;
+  flex-direction: row;
+  transform: rotate(-2deg);
+}
+
+.item-marrickville {
+  top: 320px;
+  right: 0;
+  flex-direction: row-reverse;
+  transform: rotate(1.5deg);
+  max-width: 460px;
+}
+
+.item-bankstown {
+  top: 530px;
+  left: 2%;
+  flex-direction: row;
+  transform: rotate(-1deg);
+  max-width: 440px;
+}
+
+.item-west {
+  top: 800px;
+  right: 2%;
+  flex-direction: row-reverse;
+  transform: rotate(2deg);
+  max-width: 400px;
+  opacity: 0.75;
+}
+
+/* Houses shrink going west */
+.item-newtown .house-img    { width: 200px; flex-shrink: 0; height: auto; display: block; }
+.item-marrickville .house-img { width: 175px; flex-shrink: 0; height: auto; display: block; }
+.item-bankstown .house-img  { width: 155px; flex-shrink: 0; height: auto; display: block; }
+.item-west .house-img       { width: 130px; flex-shrink: 0; height: auto; display: block; filter: contrast(0.75); }
+
+/* Text blocks */
+.suburb-text { flex: 1; }
+.text-right  { text-align: right; }
+
+.suburb-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.6em;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0 0 0.2em;
+}
+
+.suburb-district {
+  font-family: 'Lora', serif;
+  font-size: 0.7em;
+  color: #aaaaaa;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.6em;
+}
+
+.suburb-caption {
+  font-family: 'Lora', serif;
+  font-size: 0.8em;
+  color: #555555;
+  line-height: 1.7;
+  margin: 0 0 0.4em;
+  max-width: 100%;
+}
+
+.suburb-source {
+  font-family: 'Lora', serif;
+  font-size: 0.6em;
+  color: #bbbbbb;
+  font-style: italic;
+  margin: 0;
+}
+
+/* End note */
+.chain-end {
+  text-align: center;
+  padding: 2em 0 0;
+  border-top: 1px dashed #c8b89a;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.chain-end p {
+  font-family: 'Lora', serif;
+  font-size: 1em;
+  color: #555555;
+  font-style: italic;
+  line-height: 1.7;
+  margin: 0 0 1em;
+  max-width: 100%;
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── SCROLL REVEAL ────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Preserve each item's rotation when revealed */
+.item-newtown.visible     { transform: rotate(-2deg); opacity: 1; }
+.item-marrickville.visible  { transform: rotate(1.5deg); opacity: 1; }
+.item-bankstown.visible   { transform: rotate(-1deg); opacity: 1; }
+.item-west.visible        { transform: rotate(2deg); opacity: 0.75; }
